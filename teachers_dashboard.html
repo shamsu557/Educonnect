@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root { --foreground: #0F172A;
+        --card: #FFFFFF;
+        --ring: #FFD700;
+        --primary-foreground: #FFFFFF;
+        --secondary: #FFD700;
+        --radius: 0.75rem;
+        --background: #FFFFFF;
+        --secondary-foreground: #1E293B;
+        --primary: #008751;
+        --tertiary: #E31C25;
+        --border: #E2E8F0; }
+    </style>
+  </head>
+  <body>
+<div class="min-h-screen w-full bg-muted/30 flex flex-row relative font-sans">
+  <!-- Sidebar Navigation -->
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col h-screen sticky top-0 border-r border-slate-800">
+    <div class="p-6 flex items-center gap-3">
+      <div class="bg-primary p-1.5 rounded-lg">
+        <iconify-icon icon="lucide:graduation-cap" class="text-white text-xl"></iconify-icon>
+      </div>
+      <span class="text-lg font-heading font-bold text-white tracking-tight">EduConnect</span>
+    </div>
+
+    <nav class="flex-grow px-4 py-4 space-y-1">
+      <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-all">
+        <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+        Overview
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-xl font-medium transition-all">
+        <iconify-icon icon="lucide:book-plus" class="text-xl"></iconify-icon>
+        My Courses
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-all">
+        <iconify-icon icon="lucide:video" class="text-xl"></iconify-icon>
+        Live Sessions
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-all">
+        <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon>
+        Students
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-all">
+        <iconify-icon icon="lucide:file-text" class="text-xl"></iconify-icon>
+        Assignments
+      </a>
+    </nav>
+
+    <div class="p-4 mt-auto border-t border-slate-800">
+      <div class="bg-slate-800/50 rounded-xl p-4 mb-4">
+        <div class="flex items-center gap-3">
+          <img src="https://randomuser.me/api/portraits/men/85.jpg" class="w-10 h-10 rounded-full border-2 border-secondary" alt="Teacher">
+          <div class="overflow-hidden">
+            <p class="text-sm font-bold text-white truncate">Engr. Kabir Yusuf</p>
+            <p class="text-[10px] text-slate-400">Senior Physics Teacher</p>
+          </div>
+        </div>
+      </div>
+      <a href="login.html" class="flex items-center gap-3 px-4 py-2 w-full text-slate-400 hover:text-red-400 transition-colors text-sm font-medium">
+        <iconify-icon icon="lucide:log-out" class="text-lg"></iconify-icon>
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-grow p-8 overflow-y-auto">
+    <header class="flex justify-between items-center mb-8">
+      <div>
+        <h1 class="text-2xl font-heading font-bold text-foreground">Teacher Management</h1>
+        <p class="text-muted-foreground">Manage your curriculum and student engagement.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="bg-primary text-primary-foreground px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity">
+          <iconify-icon icon="lucide:plus" class="text-xl"></iconify-icon>
+          Create New Course
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Courses Grid -->
+    <div class="mb-12">
+      <h2 class="text-lg font-heading font-bold mb-6 flex items-center gap-2">
+        <iconify-icon icon="lucide:book-open" class="text-primary"></iconify-icon>
+        Your Active Courses
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Course Management Card -->
+        <div class="bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold text-primary uppercase bg-primary/5 px-2 py-1 rounded">SSS 2 • Physics</span>
+                <h3 class="text-xl font-heading font-bold">Mechanics & Wave Motion</h3>
+              </div>
+              <div class="flex gap-2">
+                <button class="p-2 hover:bg-muted rounded-lg text-muted-foreground transition-colors"><iconify-icon icon="lucide:pencil" class="text-lg"></iconify-icon></button>
+                <button class="p-2 hover:bg-muted rounded-lg text-muted-foreground transition-colors"><iconify-icon icon="lucide:trash-2" class="text-lg"></iconify-icon></button>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4 py-4 border-y border-border mb-6">
+              <div class="text-center">
+                <p class="text-xs text-muted-foreground mb-1">Students</p>
+                <p class="font-bold">1,240</p>
+              </div>
+              <div class="text-center border-x border-border">
+                <p class="text-xs text-muted-foreground mb-1">Weeks</p>
+                <p class="font-bold">12</p>
+              </div>
+              <div class="text-center">
+                <p class="text-xs text-muted-foreground mb-1">Status</p>
+                <p class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full inline-block">Published</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <button class="w-full py-2.5 border border-primary text-primary font-bold rounded-xl hover:bg-primary hover:text-primary-foreground transition-all flex items-center justify-center gap-2">
+                <iconify-icon icon="lucide:layers" class="text-lg"></iconify-icon>
+                Manage Weeks & Lessons
+              </button>
+              <button class="w-full py-2.5 bg-secondary text-secondary-foreground font-bold rounded-xl hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                <iconify-icon icon="lucide:video" class="text-lg"></iconify-icon>
+                Schedule Live Session
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course Management Card 2 -->
+        <div class="bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold text-primary uppercase bg-primary/5 px-2 py-1 rounded">SSS 3 • Physics</span>
+                <h3 class="text-xl font-heading font-bold">Atomic & Nuclear Physics</h3>
+              </div>
+              <div class="flex gap-2">
+                <button class="p-2 hover:bg-muted rounded-lg text-muted-foreground transition-colors"><iconify-icon icon="lucide:pencil" class="text-lg"></iconify-icon></button>
+                <button class="p-2 hover:bg-muted rounded-lg text-muted-foreground transition-colors"><iconify-icon icon="lucide:trash-2" class="text-lg"></iconify-icon></button>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4 py-4 border-y border-border mb-6">
+              <div class="text-center">
+                <p class="text-xs text-muted-foreground mb-1">Students</p>
+                <p class="font-bold">850</p>
+              </div>
+              <div class="text-center border-x border-border">
+                <p class="text-xs text-muted-foreground mb-1">Weeks</p>
+                <p class="font-bold">10</p>
+              </div>
+              <div class="text-center">
+                <p class="text-xs text-muted-foreground mb-1">Status</p>
+                <p class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full inline-block">Draft</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <button class="w-full py-2.5 border border-primary text-primary font-bold rounded-xl hover:bg-primary hover:text-primary-foreground transition-all flex items-center justify-center gap-2">
+                <iconify-icon icon="lucide:layers" class="text-lg"></iconify-icon>
+                Manage Weeks & Lessons
+              </button>
+              <button class="w-full py-2.5 bg-secondary text-secondary-foreground font-bold rounded-xl hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                <iconify-icon icon="lucide:video" class="text-lg"></iconify-icon>
+                Schedule Live Session
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lesson Creation / Quick Tool -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2 bg-card rounded-2xl border border-border p-8">
+        <h3 class="font-heading font-bold text-lg mb-6">Quick Lesson Upload</h3>
+        <form class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">Select Course</label>
+              <select class="w-full p-3 rounded-xl border border-input bg-muted/30 focus:ring-2 focus:ring-primary outline-none transition-all">
+                <option>SSS 2 - Mechanics & Wave Motion</option>
+                <option>SSS 3 - Atomic & Nuclear Physics</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">Select Week</label>
+              <select class="w-full p-3 rounded-xl border border-input bg-muted/30 focus:ring-2 focus:ring-primary outline-none transition-all">
+                <option>Week 1</option>
+                <option>Week 2</option>
+                <option>Week 3</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="space-y-2">
+            <label class="text-sm font-semibold">Lesson Title</label>
+            <input type="text" placeholder="e.g. Introduction to Projectile Motion" class="w-full p-3 rounded-xl border border-input bg-muted/30 focus:ring-2 focus:ring-primary outline-none transition-all">
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-sm font-semibold">Video Lesson (Twilio VOD)</label>
+            <div class="border-2 border-dashed border-border rounded-2xl p-8 text-center hover:border-primary transition-colors cursor-pointer group">
+              <iconify-icon icon="lucide:upload-cloud" class="text-4xl text-muted-foreground group-hover:text-primary transition-colors mb-2"></iconify-icon>
+              <p class="text-sm font-medium">Click to upload or drag and drop video</p>
+              <p class="text-[11px] text-muted-foreground mt-1">MP4, WebM (Max 500MB)</p>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-primary text-primary-foreground font-bold py-4 rounded-xl shadow-lg hover:opacity-90 transition-opacity">Publish Lesson</button>
+        </form>
+      </div>
+
+      <div class="space-y-6">
+        <div class="bg-card rounded-2xl border border-border p-6">
+          <h3 class="font-heading font-bold mb-4">Live Session Stats</h3>
+          <div class="h-48 overflow-hidden mb-4">
+            <canvas id="liveStatsChart" height="160"></canvas>
+            <script>
+              new Chart(document.getElementById('liveStatsChart'), {
+                type: 'line',
+                data: {
+                  labels: ['W1', 'W2', 'W3', 'W4', 'W5'],
+                  datasets: [{
+                    label: 'Live Attendance',
+                    data: [450, 600, 580, 750, 820],
+                    borderColor: '#008751',
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(0, 135, 81, 0.1)'
+                  }]
+                },
+                options: {
+                  maintainAspectRatio: false,
+                  plugins: { legend: { display: false } },
+                  scales: {
+                    y: { display: false },
+                    x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                  }
+                }
+              });
+            </script>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <p class="text-muted-foreground">Highest Attendance</p>
+            <p class="font-bold text-primary">820 Students</p>
+          </div>
+        </div>
+
+        <div class="bg-secondary/10 border border-secondary/20 rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <iconify-icon icon="lucide:zap" class="text-2xl text-secondary-foreground"></iconify-icon>
+            <h3 class="font-heading font-bold text-secondary-foreground">Teacher Tip</h3>
+          </div>
+          <p class="text-xs text-secondary-foreground/80 leading-relaxed">Recorded sessions increase student retention by 40%. Ensure you upload your live class recordings within 2 hours of the session ending.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body></html>

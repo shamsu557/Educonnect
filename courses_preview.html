@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root { --foreground: #0F172A;
+        --card: #FFFFFF;
+        --ring: #FFD700;
+        --primary-foreground: #FFFFFF;
+        --secondary: #FFD700;
+        --radius: 0.75rem;
+        --background: #FFFFFF;
+        --secondary-foreground: #1E293B;
+        --primary: #008751;
+        --tertiary: #E31C25;
+        --border: #E2E8F0; }
+    </style>
+  </head>
+  <body>
+<div class="min-h-screen w-full bg-background flex flex-col relative font-sans">
+  <!-- Sticky Navbar (Public) -->
+  <header class="sticky top-0 z-50 w-full bg-background border-b border-border">
+    <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <button class="p-2 hover:bg-muted rounded-lg transition-colors md:hidden">
+          <iconify-icon icon="lucide:menu" class="text-2xl"></iconify-icon>
+        </button>
+        <div class="bg-primary p-1.5 rounded-lg">
+          <iconify-icon icon="lucide:graduation-cap" class="text-primary-foreground text-2xl"></iconify-icon>
+        </div>
+        <span class="text-xl font-heading font-bold text-primary tracking-tight">EduConnect</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="courses.html" class="text-sm font-medium px-4 py-2 hover:bg-muted rounded-lg transition-colors">Back to Catalog</a>
+        <a href="login.html" class="text-sm font-medium bg-primary text-primary-foreground px-5 py-2 rounded-lg hover:opacity-90 transition-opacity">Login to Enroll</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Course Hero Section -->
+  <section class="bg-slate-900 text-white py-16">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+        <div class="lg:col-span-2 space-y-6">
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">SSS 2</span>
+            <span class="bg-white/10 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Science</span>
+          </div>
+          <h1 class="text-4xl md:text-5xl font-heading font-bold leading-tight">Physics: Comprehensive Mechanics & Wave Motion</h1>
+          <p class="text-slate-400 text-lg max-w-2xl">Master the principles of physics with structured lessons, practical demonstrations, and live problem-solving sessions designed for Nigerian secondary school students.</p>
+          
+          <div class="flex flex-wrap gap-6 text-sm text-slate-300">
+            <div class="flex items-center gap-2">
+              <iconify-icon icon="lucide:user" class="text-primary text-lg"></iconify-icon>
+              <span>Instructor: <span class="text-white font-medium">Engr. Kabir Yusuf</span></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <iconify-icon icon="lucide:calendar" class="text-primary text-lg"></iconify-icon>
+              <span>12 Weeks Duration</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <iconify-icon icon="lucide:globe" class="text-primary text-lg"></iconify-icon>
+              <span>English & Hausa Support</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="lg:col-span-1">
+          <div class="bg-card rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+            <div class="aspect-video bg-muted relative group">
+              <img src="https://uxmagic.blob.core.windows.net/public/agent-images/gov-slider-3-1776630968726-4q64iawbrxy.png" class="w-full h-full object-cover" alt="Course Preview">
+              <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                <button class="w-16 h-16 bg-white text-primary rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform">
+                  <iconify-icon icon="lucide:play" class="text-3xl ml-1"></iconify-icon>
+                </button>
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 text-center">
+                <p class="text-[10px] font-bold text-white uppercase tracking-widest drop-shadow-md">Preview Lesson</p>
+              </div>
+            </div>
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-900 text-2xl font-bold">Free Enrollment</span>
+                <span class="text-muted-foreground text-sm line-through">₦15,000</span>
+              </div>
+              <p class="text-[11px] text-muted-foreground text-center">Sponsored by Kano State Ministry of Education</p>
+              <a href="login.html" class="block w-full text-center bg-primary text-primary-foreground font-bold py-4 rounded-xl shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity">Get Started Now</a>
+              <ul class="space-y-3 pt-4">
+                <li class="flex items-center gap-3 text-xs text-slate-600">
+                  <iconify-icon icon="lucide:check-circle" class="text-primary"></iconify-icon>
+                  Access to 48 Recorded Lessons
+                </li>
+                <li class="flex items-center gap-3 text-xs text-slate-600">
+                  <iconify-icon icon="lucide:check-circle" class="text-primary"></iconify-icon>
+                  Weekly Live Q&A Sessions
+                </li>
+                <li class="flex items-center gap-3 text-xs text-slate-600">
+                  <iconify-icon icon="lucide:check-circle" class="text-primary"></iconify-icon>
+                  Downloadable Study Materials
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Course Content (Swayam Style) -->
+  <section class="py-20 bg-muted/30">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl font-heading font-bold mb-8">Course Outline</h2>
+        
+        <div class="space-y-4">
+          <!-- Week 1 -->
+          <div class="bg-card rounded-xl border border-border overflow-hidden">
+            <button class="w-full p-5 flex items-center justify-between hover:bg-muted/50 transition-colors">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center font-bold">01</div>
+                <div class="text-left">
+                  <h3 class="font-bold text-foreground">Week 1: Introduction to Mechanics</h3>
+                  <p class="text-xs text-muted-foreground">4 Lessons • 2h 15m</p>
+                </div>
+              </div>
+              <iconify-icon icon="lucide:chevron-down" class="text-xl text-muted-foreground"></iconify-icon>
+            </button>
+            <div class="px-5 pb-5 space-y-2">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-muted/50 group cursor-pointer hover:bg-primary/5 transition-all">
+                <div class="flex items-center gap-3">
+                  <iconify-icon icon="lucide:play-circle" class="text-primary text-xl"></iconify-icon>
+                  <span class="text-sm font-medium">1.1 Units and Measurements</span>
+                </div>
+                <span class="text-[10px] font-bold text-primary uppercase bg-white px-2 py-1 rounded border border-primary/20">Preview</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-muted/20">
+                <div class="flex items-center gap-3">
+                  <iconify-icon icon="lucide:lock" class="text-muted-foreground text-xl"></iconify-icon>
+                  <span class="text-sm font-medium text-muted-foreground">1.2 Scalars and Vectors</span>
+                </div>
+                <iconify-icon icon="lucide:eye-off" class="text-muted-foreground"></iconify-icon>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-muted/20">
+                <div class="flex items-center gap-3">
+                  <iconify-icon icon="lucide:lock" class="text-muted-foreground text-xl"></iconify-icon>
+                  <span class="text-sm font-medium text-muted-foreground">1.3 Motion in a Straight Line</span>
+                </div>
+                <iconify-icon icon="lucide:eye-off" class="text-muted-foreground"></iconify-icon>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 2 -->
+          <div class="bg-card rounded-xl border border-border overflow-hidden">
+            <button class="w-full p-5 flex items-center justify-between hover:bg-muted/50 transition-colors">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-slate-100 text-slate-400 rounded-lg flex items-center justify-center font-bold">02</div>
+                <div class="text-left">
+                  <h3 class="font-bold text-foreground">Week 2: Newton's Laws of Motion</h3>
+                  <p class="text-xs text-muted-foreground">5 Lessons • 3h 10m</p>
+                </div>
+              </div>
+              <iconify-icon icon="lucide:chevron-right" class="text-xl text-muted-foreground"></iconify-icon>
+            </button>
+          </div>
+
+          <!-- Week 3 -->
+          <div class="bg-card rounded-xl border border-border overflow-hidden">
+            <button class="w-full p-5 flex items-center justify-between hover:bg-muted/50 transition-colors">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-slate-100 text-slate-400 rounded-lg flex items-center justify-center font-bold">03</div>
+                <div class="text-left">
+                  <h3 class="font-bold text-foreground">Week 3: Work, Energy, and Power</h3>
+                  <p class="text-xs text-muted-foreground">4 Lessons • 2h 45m</p>
+                </div>
+              </div>
+              <iconify-icon icon="lucide:chevron-right" class="text-xl text-muted-foreground"></iconify-icon>
+            </button>
+          </div>
+
+          <!-- Week 4 -->
+          <div class="bg-card rounded-xl border border-border overflow-hidden">
+            <button class="w-full p-5 flex items-center justify-between hover:bg-muted/50 transition-colors">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-slate-100 text-slate-400 rounded-lg flex items-center justify-center font-bold">04</div>
+                <div class="text-left">
+                  <h3 class="font-bold text-foreground">Week 4: Circular Motion</h3>
+                  <p class="text-xs text-muted-foreground">3 Lessons • 1h 50m</p>
+                </div>
+              </div>
+              <iconify-icon icon="lucide:chevron-right" class="text-xl text-muted-foreground"></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-12 p-8 bg-primary/5 rounded-2xl border border-primary/10 text-center">
+          <h4 class="text-lg font-bold text-primary mb-2">Want to access all 12 weeks?</h4>
+          <p class="text-sm text-muted-foreground mb-6">Create a free student account using your school ID to unlock all lessons and join live sessions.</p>
+          <a href="login.html" class="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-xl font-bold shadow-lg hover:opacity-90 transition-opacity">Register Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instructor Section -->
+  <section class="py-20 bg-background">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto flex flex-col md:flex-row gap-12 items-center">
+        <div class="w-48 h-48 bg-muted rounded-2xl overflow-hidden flex-shrink-0">
+          <img src="https://randomuser.me/api/portraits/men/85.jpg" class="w-full h-full object-cover" alt="Instructor">
+        </div>
+        <div class="space-y-4">
+          <h2 class="text-2xl font-heading font-bold">About the Instructor</h2>
+          <h4 class="text-lg font-bold text-primary">Engr. Kabir Yusuf</h4>
+          <p class="text-muted-foreground leading-relaxed">Engr. Kabir Yusuf is a senior physics educator with over 15 years of experience in the Kano State secondary school system. He specializes in simplifying complex mechanical concepts for WAEC and NECO preparation.</p>
+          <div class="flex gap-4">
+            <button class="p-2 bg-muted rounded-lg hover:text-primary transition-colors"><iconify-icon icon="lucide:linkedin"></iconify-icon></button>
+            <button class="p-2 bg-muted rounded-lg hover:text-primary transition-colors"><iconify-icon icon="lucide:mail"></iconify-icon></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+    <div class="container mx-auto px-4 text-center text-xs">
+      <p>&copy; 2024 Kano State Government. All rights reserved. Powered by Ministry of Education.</p>
+    </div>
+  </footer>
+</div>
+</body></html>

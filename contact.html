@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — EduConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background); --color-foreground: var(--foreground);
+        --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary); --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground); --color-card: var(--card);
+        --color-border: var(--border); --color-input: var(--input);
+        --radius-lg: var(--radius); --font-family-sans: var(--font-sans); --font-family-heading: var(--font-heading);
+      }
+      :root {
+        --foreground: #0F172A; --card: #FFFFFF; --primary-foreground: #FFFFFF;
+        --secondary: #FFD700; --radius: 0.75rem; --background: #FFFFFF;
+        --secondary-foreground: #1E293B; --primary: #008751;
+        --tertiary: #E31C25; --border: #E2E8F0; --input: #E2E8F0;
+      }
+    </style>
+  </head>
+  <body>
+<div class="min-h-screen w-full bg-background flex flex-col font-sans">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 w-full bg-background/95 backdrop-blur border-b border-border shadow-sm">
+    <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="bg-primary p-1.5 rounded-lg">
+          <iconify-icon icon="lucide:graduation-cap" class="text-primary-foreground text-2xl"></iconify-icon>
+        </div>
+        <span class="text-xl font-heading font-bold text-primary tracking-tight">EduConnect</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
+        <a href="courses.html" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Courses</a>
+        <a href="about.html" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About</a>
+        <a href="contact.html" class="text-sm font-medium text-primary border-b-2 border-primary py-1">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="login.html" class="text-sm font-medium px-4 py-2 hover:bg-muted rounded-lg transition-colors">Login</a>
+        <a href="register.html" class="text-sm font-medium bg-primary text-primary-foreground px-5 py-2 rounded-lg hover:opacity-90 transition-opacity">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="bg-slate-900 text-white py-16">
+    <div class="container mx-auto px-4 text-center max-w-2xl">
+      <span class="inline-block bg-primary px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-5">Get in Touch</span>
+      <h1 class="text-4xl font-heading font-bold mb-4">Contact EduConnect</h1>
+      <p class="text-slate-400 text-lg">Have a question, feedback, or need support? Our team at the Kano State Ministry of Education is ready to help.</p>
+    </div>
+  </section>
+
+  <!-- Contact Cards + Form -->
+  <section class="py-20 bg-muted/30">
+    <div class="container mx-auto px-4 max-w-5xl">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+        <!-- Info Cards -->
+        <div class="space-y-5">
+          <div class="bg-card rounded-2xl border border-border p-6 shadow-sm flex gap-4 items-start">
+            <div class="w-11 h-11 bg-primary/10 text-primary rounded-xl flex items-center justify-center flex-shrink-0">
+              <iconify-icon icon="lucide:map-pin" class="text-xl"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm mb-1">Office Address</h4>
+              <p class="text-xs text-muted-foreground leading-relaxed">Ministry of Education Building, Kano State Secretariat, Kano, Nigeria.</p>
+            </div>
+          </div>
+
+          <div class="bg-card rounded-2xl border border-border p-6 shadow-sm flex gap-4 items-start">
+            <div class="w-11 h-11 bg-secondary/20 text-secondary-foreground rounded-xl flex items-center justify-center flex-shrink-0">
+              <iconify-icon icon="lucide:phone" class="text-xl"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm mb-1">Phone / WhatsApp</h4>
+              <p class="text-xs text-muted-foreground">+234 (0) 803 000 0001</p>
+              <p class="text-xs text-muted-foreground">Mon – Fri, 8am – 5pm WAT</p>
+            </div>
+          </div>
+
+          <div class="bg-card rounded-2xl border border-border p-6 shadow-sm flex gap-4 items-start">
+            <div class="w-11 h-11 bg-tertiary/10 text-tertiary rounded-xl flex items-center justify-center flex-shrink-0">
+              <iconify-icon icon="lucide:mail" class="text-xl"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm mb-1">Email</h4>
+              <p class="text-xs text-primary font-medium">support@educonnect.kn.gov.ng</p>
+              <p class="text-xs text-muted-foreground mt-0.5">Response within 24 hours</p>
+            </div>
+          </div>
+
+          <div class="bg-card rounded-2xl border border-border p-6 shadow-sm flex gap-4 items-start">
+            <div class="w-11 h-11 bg-slate-100 text-slate-600 rounded-xl flex items-center justify-center flex-shrink-0">
+              <iconify-icon icon="lucide:headphones" class="text-xl"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm mb-1">Technical Support</h4>
+              <p class="text-xs text-muted-foreground">For login issues, OTP problems, or platform errors.</p>
+              <a href="#" class="text-xs text-primary font-bold mt-1 inline-block hover:underline">Open a Support Ticket →</a>
+            </div>
+          </div>
+
+          <!-- Social -->
+          <div class="bg-card rounded-2xl border border-border p-6 shadow-sm">
+            <h4 class="font-semibold text-sm mb-4">Follow Us</h4>
+            <div class="flex gap-3">
+              <a href="#" class="w-10 h-10 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all">
+                <iconify-icon icon="lucide:twitter"></iconify-icon>
+              </a>
+              <a href="#" class="w-10 h-10 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all">
+                <iconify-icon icon="lucide:facebook"></iconify-icon>
+              </a>
+              <a href="#" class="w-10 h-10 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all">
+                <iconify-icon icon="lucide:youtube"></iconify-icon>
+              </a>
+              <a href="#" class="w-10 h-10 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all">
+                <iconify-icon icon="lucide:instagram"></iconify-icon>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="lg:col-span-2 bg-card rounded-2xl border border-border shadow-sm p-8">
+          <h2 class="text-xl font-heading font-bold mb-2">Send Us a Message</h2>
+          <p class="text-sm text-muted-foreground mb-8">Fill out the form below and a member of our team will get back to you within 24 hours.</p>
+
+          <div id="formView" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label class="text-sm font-semibold">Full Name <span class="text-tertiary">*</span></label>
+                <div class="relative">
+                  <iconify-icon icon="lucide:user" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                  <input id="fname" type="text" placeholder="e.g. Musa Abubakar" class="w-full pl-10 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm">
+                </div>
+              </div>
+              <div class="space-y-2">
+                <label class="text-sm font-semibold">Email Address <span class="text-tertiary">*</span></label>
+                <div class="relative">
+                  <iconify-icon icon="lucide:mail" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                  <input id="femail" type="email" placeholder="you@school.edu.ng" class="w-full pl-10 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm">
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">Phone Number</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm font-medium">+234</span>
+                <input type="tel" placeholder="080 0000 0000" class="w-full pl-14 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm">
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">I am a… <span class="text-tertiary">*</span></label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <button type="button" onclick="toggleRole(this)" class="role-btn border-2 border-primary bg-primary/5 text-primary text-xs font-semibold py-2.5 rounded-xl transition-all">Student</button>
+                <button type="button" onclick="toggleRole(this)" class="role-btn border-2 border-border text-muted-foreground text-xs font-semibold py-2.5 rounded-xl hover:border-primary/40 transition-all">Teacher</button>
+                <button type="button" onclick="toggleRole(this)" class="role-btn border-2 border-border text-muted-foreground text-xs font-semibold py-2.5 rounded-xl hover:border-primary/40 transition-all">School Admin</button>
+                <button type="button" onclick="toggleRole(this)" class="role-btn border-2 border-border text-muted-foreground text-xs font-semibold py-2.5 rounded-xl hover:border-primary/40 transition-all">Parent</button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">Subject / Topic <span class="text-tertiary">*</span></label>
+              <div class="relative">
+                <iconify-icon icon="lucide:tag" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                <select class="w-full pl-10 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm appearance-none">
+                  <option value="">— Select a topic —</option>
+                  <option>Login / Account Issues</option>
+                  <option>OTP / Verification Problems</option>
+                  <option>Course Content Enquiry</option>
+                  <option>School Registration</option>
+                  <option>Teacher Onboarding</option>
+                  <option>Technical Bug / Error Report</option>
+                  <option>Policy / General Enquiry</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">Message <span class="text-tertiary">*</span></label>
+              <textarea id="fmessage" rows="5" placeholder="Describe your issue or question in detail..." class="w-full p-4 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm resize-none"></textarea>
+              <p class="text-[11px] text-muted-foreground text-right"><span id="charCount">0</span> / 500 characters</p>
+            </div>
+
+            <!-- File attachment -->
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">Attachment <span class="text-muted-foreground font-normal">(optional)</span></label>
+              <div class="border-2 border-dashed border-border rounded-2xl p-6 text-center hover:border-primary transition-colors cursor-pointer">
+                <iconify-icon icon="lucide:paperclip" class="text-2xl text-muted-foreground mb-2"></iconify-icon>
+                <p class="text-xs font-medium text-muted-foreground">Click to attach a screenshot or document</p>
+                <p class="text-[10px] text-muted-foreground mt-1">PNG, JPG, PDF (max 5MB)</p>
+              </div>
+            </div>
+
+            <button onclick="submitForm()" class="w-full bg-primary text-primary-foreground font-bold py-4 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+              <iconify-icon icon="lucide:send" class="text-lg"></iconify-icon>
+              Send Message
+            </button>
+          </div>
+
+          <!-- Success State (hidden) -->
+          <div id="successView" class="hidden text-center py-12">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <iconify-icon icon="lucide:check-circle" class="text-4xl text-green-600"></iconify-icon>
+            </div>
+            <h3 class="text-xl font-heading font-bold mb-2">Message Sent!</h3>
+            <p class="text-muted-foreground text-sm mb-6">Thank you for reaching out. Our support team will get back to you within 24 hours.</p>
+            <button onclick="resetForm()" class="bg-primary text-primary-foreground font-bold px-8 py-3 rounded-xl hover:opacity-90 transition-opacity">Send Another Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 bg-background">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-heading font-bold">Frequently Asked Questions</h2>
+        <p class="text-muted-foreground mt-3">Quick answers to the most common queries.</p>
+      </div>
+      <div class="space-y-4" id="faqList">
+        <div class="faq-item bg-card rounded-2xl border border-border overflow-hidden">
+          <button onclick="toggleFaq(0)" class="w-full p-5 flex items-center justify-between hover:bg-muted/40 transition-colors text-left">
+            <span class="font-semibold text-sm">How do I register as a student?</span>
+            <iconify-icon icon="lucide:chevron-down" class="text-xl text-muted-foreground faq-icon transition-transform"></iconify-icon>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 text-sm text-muted-foreground leading-relaxed">
+            Visit the <a href="register.html" class="text-primary font-semibold hover:underline">Register page</a>, select "Student", fill in your personal details and school information, then verify your phone number with the OTP sent via Twilio. Your account will be active immediately.
+          </div>
+        </div>
+        <div class="faq-item bg-card rounded-2xl border border-border overflow-hidden">
+          <button onclick="toggleFaq(1)" class="w-full p-5 flex items-center justify-between hover:bg-muted/40 transition-colors text-left">
+            <span class="font-semibold text-sm">I didn't receive my OTP. What should I do?</span>
+            <iconify-icon icon="lucide:chevron-down" class="text-xl text-muted-foreground faq-icon transition-transform"></iconify-icon>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 text-sm text-muted-foreground leading-relaxed">
+            Wait 60 seconds and click "Resend OTP". Ensure your phone number is correct and has network coverage. If the issue persists, contact us using the form above or call +234 (0) 803 000 0001.
+          </div>
+        </div>
+        <div class="faq-item bg-card rounded-2xl border border-border overflow-hidden">
+          <button onclick="toggleFaq(2)" class="w-full p-5 flex items-center justify-between hover:bg-muted/40 transition-colors text-left">
+            <span class="font-semibold text-sm">How can my school register on EduConnect?</span>
+            <iconify-icon icon="lucide:chevron-down" class="text-xl text-muted-foreground faq-icon transition-transform"></iconify-icon>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 text-sm text-muted-foreground leading-relaxed">
+            School principals or administrators should contact the Kano State Ministry of Education directly through the form above or via email at support@educonnect.kn.gov.ng. A ministry officer will coordinate onboarding.
+          </div>
+        </div>
+        <div class="faq-item bg-card rounded-2xl border border-border overflow-hidden">
+          <button onclick="toggleFaq(3)" class="w-full p-5 flex items-center justify-between hover:bg-muted/40 transition-colors text-left">
+            <span class="font-semibold text-sm">Are the courses free for students?</span>
+            <iconify-icon icon="lucide:chevron-down" class="text-xl text-muted-foreground faq-icon transition-transform"></iconify-icon>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 text-sm text-muted-foreground leading-relaxed">
+            Yes! All courses on EduConnect are fully sponsored by the Kano State Government and are completely free for registered secondary school students in Kano State.
+          </div>
+        </div>
+        <div class="faq-item bg-card rounded-2xl border border-border overflow-hidden">
+          <button onclick="toggleFaq(4)" class="w-full p-5 flex items-center justify-between hover:bg-muted/40 transition-colors text-left">
+            <span class="font-semibold text-sm">Can teachers from private schools join?</span>
+            <iconify-icon icon="lucide:chevron-down" class="text-xl text-muted-foreground faq-icon transition-transform"></iconify-icon>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 text-sm text-muted-foreground leading-relaxed">
+            Currently EduConnect is available to public secondary schools in Kano State. Private school partnerships are being explored for a future phase of the platform.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="container mx-auto px-4 text-center text-xs">
+      <p>&copy; 2024 Kano State Government. All rights reserved. Powered by Ministry of Education.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Role toggle
+  function toggleRole(btn) {
+    document.querySelectorAll('.role-btn').forEach(function(b) {
+      b.classList.remove('border-primary','bg-primary/5','text-primary');
+      b.classList.add('border-border','text-muted-foreground');
+    });
+    btn.classList.add('border-primary','bg-primary/5','text-primary');
+    btn.classList.remove('border-border','text-muted-foreground');
+  }
+
+  // Char counter
+  document.getElementById('fmessage').addEventListener('input', function() {
+    document.getElementById('charCount').textContent = this.value.length;
+  });
+
+  // Form submit
+  function submitForm() {
+    var name = document.getElementById('fname').value.trim();
+    var email = document.getElementById('femail').value.trim();
+    var msg = document.getElementById('fmessage').value.trim();
+    if (!name || !email || !msg) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    document.getElementById('formView').classList.add('hidden');
+    document.getElementById('successView').classList.remove('hidden');
+  }
+
+  function resetForm() {
+    document.getElementById('formView').classList.remove('hidden');
+    document.getElementById('successView').classList.add('hidden');
+    document.getElementById('fname').value = '';
+    document.getElementById('femail').value = '';
+    document.getElementById('fmessage').value = '';
+    document.getElementById('charCount').textContent = '0';
+  }
+
+  // FAQ accordion
+  function toggleFaq(idx) {
+    var items = document.querySelectorAll('.faq-item');
+    var body = items[idx].querySelector('.faq-body');
+    var icon = items[idx].querySelector('.faq-icon');
+    var isOpen = !body.classList.contains('hidden');
+    // Close all
+    document.querySelectorAll('.faq-body').forEach(function(b) { b.classList.add('hidden'); });
+    document.querySelectorAll('.faq-icon').forEach(function(i) { i.style.transform = ''; });
+    // Open clicked if it was closed
+    if (!isOpen) {
+      body.classList.remove('hidden');
+      icon.style.transform = 'rotate(180deg)';
+    }
+  }
+</script>
+</body>
+</html>

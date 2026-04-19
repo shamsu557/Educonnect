@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register — EduConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-card: var(--card);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root {
+        --foreground: #0F172A; --card: #FFFFFF; --ring: #FFD700;
+        --primary-foreground: #FFFFFF; --secondary: #FFD700;
+        --radius: 0.75rem; --background: #FFFFFF;
+        --secondary-foreground: #1E293B; --primary: #008751;
+        --tertiary: #E31C25; --border: #E2E8F0;
+      }
+    </style>
+  </head>
+  <body>
+<div class="min-h-screen w-full bg-muted/30 flex flex-col font-sans">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 w-full bg-background/95 backdrop-blur border-b border-border shadow-sm">
+    <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="bg-primary p-1.5 rounded-lg">
+          <iconify-icon icon="lucide:graduation-cap" class="text-primary-foreground text-2xl"></iconify-icon>
+        </div>
+        <span class="text-xl font-heading font-bold text-primary tracking-tight">EduConnect</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <span class="text-sm text-muted-foreground hidden sm:block">Already have an account?</span>
+        <a href="login.html" class="text-sm font-bold bg-primary text-primary-foreground px-5 py-2 rounded-lg hover:opacity-90 transition-opacity">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <div class="flex-grow flex items-start justify-center py-10 px-4">
+    <div class="w-full max-w-2xl">
+
+      <!-- Steps Indicator -->
+      <div class="flex items-center justify-center gap-3 mb-8" id="stepsBar">
+        <div class="flex items-center gap-2">
+          <div id="dot1" class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">1</div>
+          <span id="lbl1" class="text-sm font-semibold text-primary hidden sm:block">Account Type</span>
+        </div>
+        <div id="line1" class="flex-1 max-w-12 h-0.5 bg-border"></div>
+        <div class="flex items-center gap-2">
+          <div id="dot2" class="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center text-sm font-bold">2</div>
+          <span id="lbl2" class="text-sm font-medium text-muted-foreground hidden sm:block">Personal Info</span>
+        </div>
+        <div id="line2" class="flex-1 max-w-12 h-0.5 bg-border"></div>
+        <div class="flex items-center gap-2">
+          <div id="dot3" class="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center text-sm font-bold">3</div>
+          <span id="lbl3" class="text-sm font-medium text-muted-foreground hidden sm:block">Verify Phone</span>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-card rounded-2xl shadow-xl border border-border overflow-hidden">
+
+        <!-- Header -->
+        <div class="bg-primary px-8 py-6 text-primary-foreground">
+          <h1 id="stepTitle" class="text-xl font-heading font-bold">Choose Your Account Type</h1>
+          <p id="stepDesc" class="text-primary-foreground/80 text-sm mt-1">Select the role that best describes you to get started.</p>
+        </div>
+
+        <!-- Step 1: Account Type -->
+        <div id="step1" class="p-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button onclick="selectType('student')" id="type-student"
+              class="type-card flex flex-col items-center gap-3 p-6 rounded-2xl border-2 border-primary bg-primary/5 text-primary transition-all">
+              <iconify-icon icon="lucide:user-graduate" class="text-4xl"></iconify-icon>
+              <div class="text-center">
+                <p class="font-bold text-base">Student</p>
+                <p class="text-xs text-muted-foreground mt-1">Access courses, join live classes, track progress</p>
+              </div>
+            </button>
+            <button onclick="selectType('teacher')" id="type-teacher"
+              class="type-card flex flex-col items-center gap-3 p-6 rounded-2xl border-2 border-border text-muted-foreground hover:border-primary/40 transition-all">
+              <iconify-icon icon="lucide:chalkboard" class="text-4xl"></iconify-icon>
+              <div class="text-center">
+                <p class="font-bold text-base">Teacher</p>
+                <p class="text-xs mt-1">Create lessons, manage students, host live sessions</p>
+              </div>
+            </button>
+            <button onclick="selectType('school_admin')" id="type-school_admin"
+              class="type-card flex flex-col items-center gap-3 p-6 rounded-2xl border-2 border-border text-muted-foreground hover:border-primary/40 transition-all">
+              <iconify-icon icon="lucide:building-2" class="text-4xl"></iconify-icon>
+              <div class="text-center">
+                <p class="font-bold text-base">School Admin</p>
+                <p class="text-xs mt-1">Manage school roster, teachers, and announcements</p>
+              </div>
+            </button>
+            <button onclick="selectType('parent')" id="type-parent"
+              class="type-card flex flex-col items-center gap-3 p-6 rounded-2xl border-2 border-border text-muted-foreground hover:border-primary/40 transition-all">
+              <iconify-icon icon="lucide:users" class="text-4xl"></iconify-icon>
+              <div class="text-center">
+                <p class="font-bold text-base">Parent / Guardian</p>
+                <p class="text-xs mt-1">Monitor your child's attendance and academic progress</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="mt-8 flex justify-end">
+            <button onclick="goStep(2)" class="bg-primary text-primary-foreground font-bold px-8 py-3 rounded-xl hover:opacity-90 transition-opacity flex items-center gap-2">
+              Continue <iconify-icon icon="lucide:arrow-right" class="text-lg"></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Personal Info -->
+        <div id="step2" class="p-8 hidden">
+          <div class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <label class="text-sm font-semibold">First Name</label>
+                <div class="relative">
+                  <iconify-icon icon="lucide:user" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                  <input type="text" placeholder="e.g. Musa" class="w-full pl-10 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm">
+                </div>
+              </div>
+              <div class="space-y-2">
+                <label class="text-sm font-semibold">Last Name</label>
+                <div class="relative">
+                  <iconify-icon icon="lucide:user" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                  <input type="text" placeholder="e.g. Abubakar" class="w-full pl-10 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm">
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">School</label>
+              <div class="relative">
+                <iconify-icon icon="lucide:building-2" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                <select class="w-full pl-10 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm appearance-none">
+                  <option value="">— Select your school —</option>
+                  <option>GSS Dala (KNS-DLA-001)</option>
+                  <option>Kano Science School (KNS-KMC-042)</option>
+                  <option>GGSS Tarauni (KNS-TRN-015)</option>
+                  <option>GSS Fagge (KNS-FGG-007)</option>
+                  <option>GGSS Sharada (KNS-SHA-023)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Student-specific fields -->
+            <div id="studentFields" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                  <label class="text-sm font-semibold">Class / Level</label>
+                  <div class="relative">
+                    <iconify-icon icon="lucide:layers" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                    <select class="w-full pl-10 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm appearance-none">
+                      <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+                      <option>SSS 1</option><option selected>SSS 2</option><option>SSS 3</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <label class="text-sm font-semibold">Student ID (if assigned)</label>
+                  <div class="relative">
+                    <iconify-icon icon="lucide:id-card" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                    <input type="text" placeholder="e.g. KNS/SSS2/2405" class="w-full pl-10 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">Phone Number</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm font-medium">+234</span>
+                <input type="tel" placeholder="080 0000 0000" class="w-full pl-14 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm">
+              </div>
+              <p class="text-[11px] text-muted-foreground">OTP verification will be sent to this number via Twilio.</p>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">Email Address</label>
+              <div class="relative">
+                <iconify-icon icon="lucide:mail" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                <input type="email" placeholder="yourname@school.edu.ng" class="w-full pl-10 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <label class="text-sm font-semibold">Password</label>
+                <div class="relative">
+                  <iconify-icon icon="lucide:lock" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                  <input type="password" placeholder="••••••••" class="w-full pl-10 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm">
+                </div>
+              </div>
+              <div class="space-y-2">
+                <label class="text-sm font-semibold">Confirm Password</label>
+                <div class="relative">
+                  <iconify-icon icon="lucide:lock" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                  <input type="password" placeholder="••••••••" class="w-full pl-10 pr-4 py-3 rounded-xl border border-input bg-muted/20 focus:ring-2 focus:ring-primary outline-none transition-all text-sm">
+                </div>
+              </div>
+            </div>
+
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" class="mt-1 accent-primary w-4 h-4">
+              <span class="text-xs text-muted-foreground leading-relaxed">I agree to the <a href="#" class="text-primary font-semibold hover:underline">Terms of Use</a> and <a href="#" class="text-primary font-semibold hover:underline">Privacy Policy</a> of the Kano State EduConnect platform.</span>
+            </label>
+          </div>
+
+          <div class="mt-8 flex justify-between">
+            <button onclick="goStep(1)" class="flex items-center gap-2 px-6 py-3 border border-border rounded-xl text-sm font-semibold hover:bg-muted transition-all">
+              <iconify-icon icon="lucide:arrow-left" class="text-lg"></iconify-icon> Back
+            </button>
+            <button onclick="goStep(3)" class="bg-primary text-primary-foreground font-bold px-8 py-3 rounded-xl hover:opacity-90 transition-opacity flex items-center gap-2">
+              Send OTP <iconify-icon icon="lucide:arrow-right" class="text-lg"></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: OTP Verification -->
+        <div id="step3" class="p-8 hidden">
+          <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <iconify-icon icon="lucide:smartphone" class="text-3xl text-primary"></iconify-icon>
+            </div>
+            <h3 class="font-heading font-bold text-lg">Verify Your Phone</h3>
+            <p class="text-sm text-muted-foreground mt-2">Enter the 6-digit code sent to <strong>+234 803 ••• ••91</strong> via Twilio.</p>
+          </div>
+
+          <div class="flex justify-center gap-3 mb-8">
+            <input type="text" maxlength="1" oninput="otpNext(this,1)" class="otp-input w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30 transition-all">
+            <input type="text" maxlength="1" oninput="otpNext(this,2)" class="otp-input w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30 transition-all">
+            <input type="text" maxlength="1" oninput="otpNext(this,3)" class="otp-input w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30 transition-all">
+            <input type="text" maxlength="1" oninput="otpNext(this,4)" class="otp-input w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30 transition-all">
+            <input type="text" maxlength="1" oninput="otpNext(this,5)" class="otp-input w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30 transition-all">
+            <input type="text" maxlength="1" oninput="otpNext(this,6)" class="otp-input w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30 transition-all">
+          </div>
+
+          <div class="bg-secondary/10 border border-secondary/20 p-4 rounded-xl flex gap-3 items-start mb-8">
+            <iconify-icon icon="lucide:shield-check" class="text-secondary-foreground text-xl mt-0.5"></iconify-icon>
+            <div>
+              <p class="text-xs font-bold text-secondary-foreground">Twilio Secure Verification</p>
+              <p class="text-[11px] text-muted-foreground mt-0.5">Your number is protected. We never share it with third parties.</p>
+            </div>
+          </div>
+
+          <a href="student_dashboard.html" class="block w-full text-center bg-primary text-primary-foreground font-bold py-4 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-primary/20">
+            Complete Registration
+          </a>
+
+          <p class="text-center text-xs text-muted-foreground mt-4">
+            Didn't receive code? <button id="resendBtn" class="text-primary font-bold" onclick="startResend()">Resend in <span id="timer">45</span>s</button>
+          </p>
+
+          <div class="mt-6 flex justify-start">
+            <button onclick="goStep(2)" class="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+              <iconify-icon icon="lucide:arrow-left"></iconify-icon> Back to Info
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="text-center text-xs text-muted-foreground mt-6">
+        Already registered? <a href="login.html" class="text-primary font-bold hover:underline">Login here</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-6 text-center text-xs text-muted-foreground border-t border-border">
+    <p>&copy; 2024 Kano State Ministry of Education. Twilio Verified Secure Access.</p>
+  </footer>
+</div>
+
+<script>
+  var selectedType = 'student';
+
+  function selectType(type) {
+    selectedType = type;
+    ['student','teacher','school_admin','parent'].forEach(function(t) {
+      var el = document.getElementById('type-' + t);
+      if (t === type) {
+        el.classList.add('border-primary','bg-primary/5','text-primary');
+        el.classList.remove('border-border','text-muted-foreground');
+      } else {
+        el.classList.remove('border-primary','bg-primary/5','text-primary');
+        el.classList.add('border-border','text-muted-foreground');
+      }
+    });
+    // Show/hide student-specific fields
+    document.getElementById('studentFields').style.display = (type === 'student') ? '' : 'none';
+  }
+
+  function goStep(n) {
+    [1,2,3].forEach(function(i) {
+      document.getElementById('step' + i).classList.add('hidden');
+      var dot = document.getElementById('dot' + i);
+      var lbl = document.getElementById('lbl' + i);
+      dot.classList.remove('bg-primary','text-white');
+      dot.classList.add('bg-muted','text-muted-foreground');
+      lbl.classList.remove('text-primary','font-semibold');
+      lbl.classList.add('text-muted-foreground','font-medium');
+    });
+    document.getElementById('step' + n).classList.remove('hidden');
+    var dot = document.getElementById('dot' + n);
+    var lbl = document.getElementById('lbl' + n);
+    dot.classList.add('bg-primary','text-white');
+    dot.classList.remove('bg-muted','text-muted-foreground');
+    lbl.classList.add('text-primary','font-semibold');
+    lbl.classList.remove('text-muted-foreground','font-medium');
+
+    // Mark completed steps
+    for (var i = 1; i < n; i++) {
+      var d = document.getElementById('dot' + i);
+      d.classList.add('bg-green-600','text-white');
+      d.classList.remove('bg-primary','bg-muted','text-muted-foreground');
+      d.innerHTML = '<iconify-icon icon="lucide:check" class="text-sm"></iconify-icon>';
+      if (document.getElementById('line' + i)) {
+        document.getElementById('line' + i).classList.add('bg-green-500');
+        document.getElementById('line' + i).classList.remove('bg-border');
+      }
+    }
+
+    var titles = ['Choose Your Account Type', 'Personal Information', 'Verify Phone Number'];
+    var descs = [
+      'Select the role that best describes you to get started.',
+      'Fill in your details. All fields are required.',
+      'Enter the OTP sent to your registered phone number.'
+    ];
+    document.getElementById('stepTitle').textContent = titles[n-1];
+    document.getElementById('stepDesc').textContent = descs[n-1];
+  }
+
+  function otpNext(el, idx) {
+    if (el.value.length === 1 && idx < 6) {
+      var inputs = document.querySelectorAll('.otp-input');
+      inputs[idx].focus();
+    }
+  }
+
+  var timerInterval;
+  function startResend() {
+    var t = 45;
+    document.getElementById('resendBtn').disabled = true;
+    timerInterval = setInterval(function() {
+      t--;
+      document.getElementById('timer').textContent = t;
+      if (t <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('resendBtn').disabled = false;
+        document.getElementById('resendBtn').innerHTML = 'Resend now';
+      }
+    }, 1000);
+  }
+</script>
+</body>
+</html>

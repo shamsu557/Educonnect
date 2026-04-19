@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root { --foreground: #0F172A;
+        --card: #FFFFFF;
+        --ring: #FFD700;
+        --primary-foreground: #FFFFFF;
+        --secondary: #FFD700;
+        --radius: 0.75rem;
+        --background: #FFFFFF;
+        --secondary-foreground: #1E293B;
+        --primary: #008751;
+        --tertiary: #E31C25;
+        --border: #E2E8F0; }
+    </style>
+  </head>
+  <body>
+<div class="min-h-screen w-full bg-background flex flex-col relative font-sans">
+  <!-- Main Auth Container -->
+  <div class="flex-grow flex items-center justify-center p-4 md:p-8 bg-muted/30">
+    <div class="w-full max-w-md bg-card rounded-2xl shadow-xl border border-border overflow-hidden">
+      <!-- Header -->
+      <div class="bg-primary p-8 text-center text-primary-foreground relative">
+        <div class="absolute top-4 left-4">
+          <a href="index.html" class="p-2 hover:bg-white/10 rounded-lg transition-colors inline-flex">
+            <iconify-icon icon="lucide:arrow-left" class="text-xl"></iconify-icon>
+          </a>
+        </div>
+        <div class="bg-white/20 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 backdrop-blur-md">
+          <iconify-icon icon="lucide:graduation-cap" class="text-3xl"></iconify-icon>
+        </div>
+        <h1 class="text-2xl font-heading font-bold">EduConnect Login</h1>
+        <p class="text-primary-foreground/80 text-sm mt-1">Access your Kano State learning portal</p>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="flex border-b border-border">
+        <button class="flex-1 py-4 text-sm font-bold border-b-2 border-primary text-primary">Login</button>
+        <a href="register.html" class="flex-1 py-4 text-sm font-medium text-muted-foreground hover:text-foreground text-center">Register</a>
+      </div>
+
+      <!-- Form Content -->
+      <div class="p-8 space-y-6">
+        <!-- Step 1: Credentials (Visible) -->
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <label class="text-sm font-semibold text-foreground">School Email / Student ID</label>
+            <div class="relative">
+              <iconify-icon icon="lucide:mail" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+              <input type="text" placeholder="e.g. KNS/2024/001" class="w-full pl-10 pr-4 py-3 rounded-xl border border-input focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+            </div>
+          </div>
+          
+          <div class="space-y-2">
+            <label class="text-sm font-semibold text-foreground">Password</label>
+            <div class="relative">
+              <iconify-icon icon="lucide:lock" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+              <input type="password" placeholder="••••••••" class="w-full pl-10 pr-12 py-3 rounded-xl border border-input focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+              <button class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary">
+                <iconify-icon icon="lucide:eye" class="text-xl"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="space-y-2">
+          <label class="text-sm font-semibold text-foreground">Login As</label>
+          <div class="grid grid-cols-2 gap-2" id="roleSelector">
+            <button type="button" onclick="selectRole('student')" id="role-student" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border-2 border-primary bg-primary/5 text-sm font-semibold text-primary transition-all">
+              <iconify-icon icon="lucide:user" class="text-lg"></iconify-icon> Student
+            </button>
+            <button type="button" onclick="selectRole('teacher')" id="role-teacher" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border-2 border-border text-sm font-medium text-muted-foreground hover:border-primary/50 transition-all">
+              <iconify-icon icon="lucide:chalkboard" class="text-lg"></iconify-icon> Teacher
+            </button>
+            <button type="button" onclick="selectRole('school_admin')" id="role-school_admin" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border-2 border-border text-sm font-medium text-muted-foreground hover:border-primary/50 transition-all">
+              <iconify-icon icon="lucide:building-2" class="text-lg"></iconify-icon> School Admin
+            </button>
+            <button type="button" onclick="selectRole('super_admin')" id="role-super_admin" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border-2 border-border text-sm font-medium text-muted-foreground hover:border-primary/50 transition-all">
+              <iconify-icon icon="lucide:shield-check" class="text-lg"></iconify-icon> Super Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Twilio OTP Notice -->
+        <div class="bg-secondary/10 border border-secondary/20 p-4 rounded-xl flex gap-3 items-start">
+          <iconify-icon icon="lucide:shield-check" class="text-secondary text-xl mt-0.5"></iconify-icon>
+          <div>
+            <p class="text-xs font-bold text-secondary-foreground">Twilio Secure Verification</p>
+            <p class="text-[11px] text-muted-foreground mt-0.5">A 6-digit OTP will be sent to your registered phone number after you click Login.</p>
+          </div>
+        </div>
+
+        <button onclick="doLogin()" class="w-full bg-primary text-primary-foreground font-bold py-3.5 rounded-xl hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+          Login to Dashboard
+          <iconify-icon icon="lucide:arrow-right" class="text-lg"></iconify-icon>
+        </button>
+
+        <!-- Social Login Divider -->
+        <div class="relative py-2">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-border"></div>
+          </div>
+          <div class="relative flex justify-center text-xs uppercase">
+            <span class="bg-card px-2 text-muted-foreground font-medium">Or continue with</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <button class="flex items-center justify-center gap-2 py-2.5 border border-border rounded-xl hover:bg-muted transition-colors text-sm font-medium">
+            <iconify-icon icon="logos:google-icon" class="text-lg"></iconify-icon>
+            Google
+          </button>
+          <button class="flex items-center justify-center gap-2 py-2.5 border border-border rounded-xl hover:bg-muted transition-colors text-sm font-medium">
+            <iconify-icon icon="logos:microsoft-icon" class="text-lg"></iconify-icon>
+            Microsoft
+          </button>
+        </div>
+
+        <p class="text-center text-xs text-muted-foreground">
+          Don't have an account? <a href="#" class="text-primary font-bold hover:underline">Contact your school admin</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-6 text-center text-xs text-muted-foreground border-t border-border">
+    <p>&copy; 2024 Kano State Ministry of Education. Twilio Verified Secure Access.</p>
+  </footer>
+
+  <!-- Hidden OTP Modal (For UI Representation) -->
+  <div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-card w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden border border-border">
+      <div class="p-8 text-center">
+        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+          <iconify-icon icon="lucide:smartphone" class="text-3xl text-primary"></iconify-icon>
+        </div>
+        <h2 class="text-xl font-heading font-bold mb-2">Verify Phone Number</h2>
+        <p class="text-sm text-muted-foreground mb-8">Enter the 6-digit code sent to +234 803 ••• ••91</p>
+        
+        <div class="flex justify-between gap-2 mb-8">
+          <input type="text" maxlength="1" class="w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30">
+          <input type="text" maxlength="1" class="w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30">
+          <input type="text" maxlength="1" class="w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30">
+          <input type="text" maxlength="1" class="w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30">
+          <input type="text" maxlength="1" class="w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30">
+          <input type="text" maxlength="1" class="w-12 h-14 text-center text-2xl font-bold border-2 border-muted rounded-xl focus:border-primary outline-none bg-muted/30">
+        </div>
+
+        <button class="w-full bg-primary text-primary-foreground font-bold py-3.5 rounded-xl hover:opacity-90 transition-opacity mb-4">Verify & Continue</button>
+        <p class="text-xs text-muted-foreground">Didn't receive code? <button class="text-primary font-bold">Resend in 45s</button></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script>
+    var selectedRole = 'student';
+    var roleMap = {
+      student: 'student_dashboard.html',
+      teacher: 'teachers_dashboard.html',
+      school_admin: 'school_admin_dashboard.html',
+      super_admin: 'super_admin_dashboard.html'
+    };
+    function selectRole(role) {
+      selectedRole = role;
+      ['student','teacher','school_admin','super_admin'].forEach(function(r) {
+        var el = document.getElementById('role-' + r);
+        if (r === role) {
+          el.classList.add('border-primary','bg-primary/5','text-primary');
+          el.classList.remove('border-border','text-muted-foreground');
+        } else {
+          el.classList.remove('border-primary','bg-primary/5','text-primary');
+          el.classList.add('border-border','text-muted-foreground');
+        }
+      });
+    }
+    function doLogin() {
+      window.location.href = roleMap[selectedRole];
+    }
+  </script>
+</body></html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>School Admin — EduConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root {
+        --foreground: #0F172A;
+        --card: #FFFFFF;
+        --ring: #FFD700;
+        --primary-foreground: #FFFFFF;
+        --secondary: #FFD700;
+        --radius: 0.75rem;
+        --background: #FFFFFF;
+        --secondary-foreground: #1E293B;
+        --primary: #008751;
+        --tertiary: #E31C25;
+        --border: #E2E8F0;
+      }
+    </style>
+  </head>
+  <body>
+<div class="min-h-screen w-full bg-muted/30 flex flex-row relative font-sans">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col h-screen sticky top-0 border-r border-slate-800">
+    <div class="p-6 flex items-center gap-3">
+      <div class="bg-secondary p-1.5 rounded-lg">
+        <iconify-icon icon="lucide:building-2" class="text-slate-900 text-xl"></iconify-icon>
+      </div>
+      <div>
+        <span class="text-base font-heading font-bold text-white leading-tight block">GSS Dala</span>
+        <span class="text-[10px] text-slate-400">School Admin Panel</span>
+      </div>
+    </div>
+
+    <nav class="flex-grow px-4 py-4 space-y-1">
+      <a href="#" class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-xl font-medium transition-all">
+        <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+        Overview
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-all">
+        <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon>
+        Students
+        <span class="ml-auto text-[10px] font-bold bg-primary/20 text-primary px-2 py-0.5 rounded-full">2,450</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-all">
+        <iconify-icon icon="lucide:user-cog" class="text-xl"></iconify-icon>
+        Teachers
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-all">
+        <iconify-icon icon="lucide:book-open" class="text-xl"></iconify-icon>
+        Courses
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-all">
+        <iconify-icon icon="lucide:bar-chart-3" class="text-xl"></iconify-icon>
+        Reports
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-all">
+        <iconify-icon icon="lucide:settings" class="text-xl"></iconify-icon>
+        School Settings
+      </a>
+    </nav>
+
+    <div class="p-4 mt-auto border-t border-slate-800">
+      <div class="bg-slate-800/50 rounded-xl p-4 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-slate-900 font-bold text-sm">SA</div>
+          <div class="overflow-hidden">
+            <p class="text-sm font-bold text-white truncate">Mallam Ibrahim Sani</p>
+            <p class="text-[10px] text-slate-400">Principal / School Admin</p>
+          </div>
+        </div>
+      </div>
+      <a href="login.html" class="flex items-center gap-3 px-4 py-2 w-full text-slate-400 hover:text-red-400 transition-colors text-sm font-medium">
+        <iconify-icon icon="lucide:log-out" class="text-lg"></iconify-icon>
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-grow p-8 overflow-y-auto">
+
+    <!-- Header -->
+    <header class="flex justify-between items-center mb-8">
+      <div>
+        <h1 class="text-2xl font-heading font-bold text-foreground">GSS Dala — School Dashboard</h1>
+        <p class="text-muted-foreground">ID: KNS-DLA-001 &nbsp;•&nbsp; Dala LGA, Kano State</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="super_admin_dashboard.html" class="text-xs px-3 py-2 border border-border rounded-xl text-muted-foreground hover:text-primary hover:border-primary transition-all flex items-center gap-1.5">
+          <iconify-icon icon="lucide:arrow-left" class="text-sm"></iconify-icon>
+          Back to Central Admin
+        </a>
+        <button class="relative p-2.5 bg-card border border-border rounded-xl text-muted-foreground hover:text-primary transition-colors">
+          <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+          <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-card"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="bg-card p-6 rounded-2xl border border-border shadow-sm">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-3 bg-primary/10 text-primary rounded-xl">
+            <iconify-icon icon="lucide:users" class="text-2xl"></iconify-icon>
+          </div>
+          <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-md">+48 new</span>
+        </div>
+        <h3 class="text-2xl font-bold">2,450</h3>
+        <p class="text-sm text-muted-foreground">Total Students</p>
+      </div>
+
+      <div class="bg-card p-6 rounded-2xl border border-border shadow-sm">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-3 bg-secondary/10 text-secondary-foreground rounded-xl">
+            <iconify-icon icon="lucide:user-cog" class="text-2xl"></iconify-icon>
+          </div>
+          <span class="text-xs font-bold text-primary bg-primary/5 px-2 py-1 rounded-md">3 pending</span>
+        </div>
+        <h3 class="text-2xl font-bold">86</h3>
+        <p class="text-sm text-muted-foreground">Active Teachers</p>
+      </div>
+
+      <div class="bg-card p-6 rounded-2xl border border-border shadow-sm">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-3 bg-tertiary/10 text-tertiary rounded-xl">
+            <iconify-icon icon="lucide:book-open" class="text-2xl"></iconify-icon>
+          </div>
+          <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded-md">5 drafts</span>
+        </div>
+        <h3 class="text-2xl font-bold">142</h3>
+        <p class="text-sm text-muted-foreground">Active Courses</p>
+      </div>
+
+      <div class="bg-card p-6 rounded-2xl border border-border shadow-sm">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-3 bg-orange-100 text-orange-600 rounded-xl">
+            <iconify-icon icon="lucide:trending-up" class="text-2xl"></iconify-icon>
+          </div>
+          <span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded-md">Top 10%</span>
+        </div>
+        <h3 class="text-2xl font-bold">78%</h3>
+        <p class="text-sm text-muted-foreground">Avg. Completion Rate</p>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+
+      <!-- Engagement Chart -->
+      <div class="lg:col-span-2 bg-card p-6 rounded-2xl border border-border shadow-sm">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="font-heading font-bold">Student Engagement (This Term)</h3>
+          <select class="text-xs border-none bg-muted px-3 py-1.5 rounded-lg outline-none font-medium">
+            <option>All Classes</option>
+            <option>JSS 1-3</option>
+            <option>SSS 1-3</option>
+          </select>
+        </div>
+        <div class="h-64 overflow-hidden">
+          <canvas id="engagementChart" height="160"></canvas>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="space-y-4">
+        <h3 class="font-heading font-bold">Quick Actions</h3>
+        <button class="w-full bg-primary text-primary-foreground font-bold py-3.5 rounded-xl hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+          <iconify-icon icon="lucide:user-plus" class="text-xl"></iconify-icon>
+          Add New Student
+        </button>
+        <button class="w-full border-2 border-secondary text-secondary-foreground font-bold py-3.5 rounded-xl hover:bg-secondary/10 transition-all flex items-center justify-center gap-2">
+          <iconify-icon icon="lucide:user-cog" class="text-xl"></iconify-icon>
+          Add New Teacher
+        </button>
+        <button class="w-full border border-border text-foreground font-semibold py-3.5 rounded-xl hover:bg-muted transition-all flex items-center justify-center gap-2">
+          <iconify-icon icon="lucide:upload" class="text-xl"></iconify-icon>
+          Bulk Import (CSV)
+        </button>
+        <button class="w-full border border-border text-foreground font-semibold py-3.5 rounded-xl hover:bg-muted transition-all flex items-center justify-center gap-2">
+          <iconify-icon icon="lucide:file-down" class="text-xl"></iconify-icon>
+          Download Term Report
+        </button>
+
+        <div class="bg-primary/5 border border-primary/10 rounded-2xl p-5 mt-4">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:shield-check" class="text-primary text-lg"></iconify-icon>
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">School Status</span>
+          </div>
+          <p class="text-sm font-bold text-green-700 flex items-center gap-2">
+            <span class="w-2 h-2 bg-green-500 rounded-full inline-block"></span>
+            Verified & Active
+          </p>
+          <p class="text-[11px] text-muted-foreground mt-1">Last audit: March 2026</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Students & Teachers Tables -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+
+      <!-- Recent Students -->
+      <div class="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-border flex justify-between items-center">
+          <h3 class="font-heading font-bold">Recent Students</h3>
+          <div class="relative">
+            <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm"></iconify-icon>
+            <input type="text" placeholder="Search..." class="pl-8 pr-3 py-1.5 bg-muted rounded-lg text-xs outline-none focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+        <div class="divide-y divide-border">
+          <div class="flex items-center gap-4 px-5 py-3.5 hover:bg-muted/30 transition-colors">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-9 h-9 rounded-full" alt="">
+            <div class="flex-grow">
+              <p class="text-sm font-bold">Musa Abubakar</p>
+              <p class="text-[11px] text-muted-foreground">SSS 2 Science • KNS/SSS2/2405</p>
+            </div>
+            <span class="text-[10px] font-bold text-green-700 bg-green-50 px-2 py-1 rounded-full">Active</span>
+          </div>
+          <div class="flex items-center gap-4 px-5 py-3.5 hover:bg-muted/30 transition-colors">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-9 h-9 rounded-full" alt="">
+            <div class="flex-grow">
+              <p class="text-sm font-bold">Amina Garba</p>
+              <p class="text-[11px] text-muted-foreground">JSS 3 A • KNS/JSS3/2188</p>
+            </div>
+            <span class="text-[10px] font-bold text-green-700 bg-green-50 px-2 py-1 rounded-full">Active</span>
+          </div>
+          <div class="flex items-center gap-4 px-5 py-3.5 hover:bg-muted/30 transition-colors">
+            <img src="https://randomuser.me/api/portraits/men/67.jpg" class="w-9 h-9 rounded-full" alt="">
+            <div class="flex-grow">
+              <p class="text-sm font-bold">Umar Farouq</p>
+              <p class="text-[11px] text-muted-foreground">SSS 3 Art • KNS/SSS3/2021</p>
+            </div>
+            <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-1 rounded-full">Inactive</span>
+          </div>
+          <div class="flex items-center gap-4 px-5 py-3.5 hover:bg-muted/30 transition-colors">
+            <img src="https://randomuser.me/api/portraits/women/12.jpg" class="w-9 h-9 rounded-full" alt="">
+            <div class="flex-grow">
+              <p class="text-sm font-bold">Fatima Yusuf</p>
+              <p class="text-[11px] text-muted-foreground">SSS 1 Commerce • KNS/SSS1/2317</p>
+            </div>
+            <span class="text-[10px] font-bold text-green-700 bg-green-50 px-2 py-1 rounded-full">Active</span>
+          </div>
+        </div>
+        <div class="p-4 bg-muted/20 border-t border-border text-center">
+          <button class="text-xs text-primary font-bold hover:underline">View All 2,450 Students →</button>
+        </div>
+      </div>
+
+      <!-- Teachers -->
+      <div class="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-border flex justify-between items-center">
+          <h3 class="font-heading font-bold">Teachers</h3>
+          <button class="text-xs bg-primary text-primary-foreground px-3 py-1.5 rounded-lg font-bold flex items-center gap-1">
+            <iconify-icon icon="lucide:plus" class="text-sm"></iconify-icon> Invite
+          </button>
+        </div>
+        <div class="divide-y divide-border">
+          <div class="flex items-center gap-4 px-5 py-3.5 hover:bg-muted/30 transition-colors">
+            <img src="https://randomuser.me/api/portraits/men/85.jpg" class="w-9 h-9 rounded-full border-2 border-secondary" alt="">
+            <div class="flex-grow">
+              <p class="text-sm font-bold">Engr. Kabir Yusuf</p>
+              <p class="text-[11px] text-muted-foreground">Physics • SSS 1–3</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold text-primary">2 Courses</p>
+              <p class="text-[10px] text-muted-foreground">2,090 students</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 px-5 py-3.5 hover:bg-muted/30 transition-colors">
+            <img src="https://randomuser.me/api/portraits/women/33.jpg" class="w-9 h-9 rounded-full" alt="">
+            <div class="flex-grow">
+              <p class="text-sm font-bold">Dr. Amina Bello</p>
+              <p class="text-[11px] text-muted-foreground">Biology • SSS 1–2</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold text-primary">3 Courses</p>
+              <p class="text-[10px] text-muted-foreground">1,450 students</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 px-5 py-3.5 hover:bg-muted/30 transition-colors">
+            <img src="https://randomuser.me/api/portraits/men/52.jpg" class="w-9 h-9 rounded-full" alt="">
+            <div class="flex-grow">
+              <p class="text-sm font-bold">Mal. Suleiman Bako</p>
+              <p class="text-[11px] text-muted-foreground">Mathematics • JSS 1–3</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold text-primary">4 Courses</p>
+              <p class="text-[10px] text-muted-foreground">3,200 students</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 px-5 py-3.5 hover:bg-muted/30 transition-colors">
+            <img src="https://randomuser.me/api/portraits/women/71.jpg" class="w-9 h-9 rounded-full" alt="">
+            <div class="flex-grow">
+              <p class="text-sm font-bold">Mrs. Hauwa Liman</p>
+              <p class="text-[11px] text-muted-foreground">English Language • JSS–SSS</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold text-amber-600">Pending</p>
+              <p class="text-[10px] text-muted-foreground">Awaiting approval</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 bg-muted/20 border-t border-border text-center">
+          <button class="text-xs text-primary font-bold hover:underline">View All 86 Teachers →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Announcements & Recent Activity -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- Post Announcement -->
+      <div class="bg-card rounded-2xl border border-border p-6">
+        <h3 class="font-heading font-bold mb-5 flex items-center gap-2">
+          <iconify-icon icon="lucide:megaphone" class="text-primary text-xl"></iconify-icon>
+          Post School Announcement
+        </h3>
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <label class="text-sm font-semibold">Title</label>
+            <input type="text" placeholder="e.g. Mid-term examination schedule" class="w-full p-3 rounded-xl border border-input bg-muted/30 focus:ring-2 focus:ring-primary outline-none transition-all text-sm">
+          </div>
+          <div class="space-y-2">
+            <label class="text-sm font-semibold">Message</label>
+            <textarea rows="3" placeholder="Write your announcement here..." class="w-full p-3 rounded-xl border border-input bg-muted/30 focus:ring-2 focus:ring-primary outline-none transition-all text-sm resize-none"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">Target</label>
+              <select class="w-full p-3 rounded-xl border border-input bg-muted/30 focus:ring-2 focus:ring-primary outline-none text-sm">
+                <option>All Students</option>
+                <option>SSS Students</option>
+                <option>JSS Students</option>
+                <option>All Teachers</option>
+                <option>Everyone</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label class="text-sm font-semibold">Priority</label>
+              <select class="w-full p-3 rounded-xl border border-input bg-muted/30 focus:ring-2 focus:ring-primary outline-none text-sm">
+                <option>Normal</option>
+                <option>Important</option>
+                <option>Urgent</option>
+              </select>
+            </div>
+          </div>
+          <button class="w-full bg-primary text-primary-foreground font-bold py-3 rounded-xl hover:opacity-90 transition-opacity">
+            Send Announcement
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="bg-card rounded-2xl border border-border p-6">
+        <h3 class="font-heading font-bold mb-5 flex items-center gap-2">
+          <iconify-icon icon="lucide:activity" class="text-primary text-xl"></iconify-icon>
+          Recent Activity
+        </h3>
+        <div class="space-y-5">
+          <div class="flex gap-4 items-start">
+            <div class="w-9 h-9 rounded-xl bg-green-100 text-green-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <iconify-icon icon="lucide:user-check" class="text-lg"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">48 new students enrolled</p>
+              <p class="text-[11px] text-muted-foreground">JSS 1 — Registration open until April 30</p>
+              <p class="text-[10px] text-muted-foreground mt-1">2 hours ago</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+              <iconify-icon icon="lucide:video" class="text-lg"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">Live class started</p>
+              <p class="text-[11px] text-muted-foreground">Biology: Genetics II by Dr. Amina Bello</p>
+              <p class="text-[10px] text-muted-foreground mt-1">4 hours ago</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-9 h-9 rounded-xl bg-secondary/20 text-secondary-foreground flex items-center justify-center flex-shrink-0 mt-0.5">
+              <iconify-icon icon="lucide:upload-cloud" class="text-lg"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">New lesson published</p>
+              <p class="text-[11px] text-muted-foreground">Week 5: Projectile Motion — Engr. Kabir Yusuf</p>
+              <p class="text-[10px] text-muted-foreground mt-1">Yesterday</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <iconify-icon icon="lucide:alert-circle" class="text-lg"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">Teacher approval pending</p>
+              <p class="text-[11px] text-muted-foreground">Mrs. Hauwa Liman — English Language</p>
+              <p class="text-[10px] text-muted-foreground mt-1">2 days ago</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-9 h-9 rounded-xl bg-tertiary/10 text-tertiary flex items-center justify-center flex-shrink-0 mt-0.5">
+              <iconify-icon icon="lucide:file-text" class="text-lg"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">Term report generated</p>
+              <p class="text-[11px] text-muted-foreground">Q1 2026 — 2,391 student records</p>
+              <p class="text-[10px] text-muted-foreground mt-1">3 days ago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  new Chart(document.getElementById('engagementChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+      datasets: [
+        {
+          label: 'Active Students',
+          data: [1800, 2000, 1950, 2200, 2350, 2100, 2280, 2450],
+          backgroundColor: '#008751',
+          borderRadius: 8,
+          barThickness: 28
+        },
+        {
+          label: 'Lesson Completions',
+          data: [900, 1100, 1050, 1400, 1600, 1300, 1500, 1700],
+          backgroundColor: '#FFD700',
+          borderRadius: 8,
+          barThickness: 28
+        }
+      ]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+          labels: { boxWidth: 12, font: { size: 11 } }
+        }
+      },
+      scales: {
+        y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+</script>
+</body>
+</html>
